@@ -1,0 +1,15 @@
+test,engine,outcome,error_code
+Duplicate account ID,PostgreSQL,Rejected by constraint,23505
+Duplicate account ID,Neo4j,Rejected by constraint,Neo.ClientError.Schema.ConstraintValidationFailed
+Duplicate transaction ID,PostgreSQL,Rejected by constraint,23505
+Duplicate transaction ID,Neo4j,Rejected by constraint,Neo.ClientError.Schema.ConstraintValidationFailed
+Negative amount,PostgreSQL,Rejected by constraint,23514
+Negative amount,Neo4j,Accepted,
+Negative timestamp,PostgreSQL,Rejected by constraint,23514
+Negative timestamp,Neo4j,Accepted,
+Self-transfer,PostgreSQL,Rejected by constraint,23514
+Self-transfer,Neo4j,Accepted,
+Missing amount,PostgreSQL,Rejected by constraint,23502
+Missing amount,Neo4j,Accepted,
+Valid transaction (control),PostgreSQL,Accepted,
+Valid transaction (control),Neo4j,Accepted,

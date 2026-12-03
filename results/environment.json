@@ -1,0 +1,16 @@
+{
+  "seed": 2102,
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "postgresql": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "neo4j": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.34"
+      ],
+      "edition": "community"
+    }
+  ],
+  "repeats": 10
+}

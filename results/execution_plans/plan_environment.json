@@ -1,0 +1,23 @@
+{
+  "note": "Collected after the timing benchmark; not historical resource measurements.",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.2",
+  "host_ram_bytes": "19327352832",
+  "host_cpu": "Apple M3 Pro",
+  "host_logical_cpus": 11,
+  "docker_engine_resources": "CPUs=11 MemoryBytes=8319303680",
+  "containers": {
+    "seg2102-postgres": "MemoryLimitBytes=0 NanoCPUs=0 Image=sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "seg2102-neo4j": "MemoryLimitBytes=0 NanoCPUs=0 Image=sha256:d0bcd97786270ce01ba9707201a2926c57ea08542150cf0a4ed61d09b3a7b847"
+  },
+  "case": {
+    "dataset_size": 100000,
+    "depth": 3,
+    "expected_rows": 137,
+    "params": {
+      "start": 0,
+      "lo": 0,
+      "hi": 10080
+    }
+  }
+}

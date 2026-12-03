@@ -1,0 +1,284 @@
+{
+  "query": "MATCH p=(a:Account {id:$start})-[r1:TRANSFER WHERE r1.ts >= $lo AND r1.ts < $hi]->(:Account)-[r2:TRANSFER WHERE r2.ts >= $lo AND r2.ts < $hi]->(:Account)-[r3:TRANSFER WHERE r3.ts >= $lo AND r3.ts < $hi]->(:Account) RETURN [r IN relationships(p) | r.id] AS ids ORDER BY ids",
+  "params": {
+    "start": 0,
+    "lo": 0,
+    "hi": 10080
+  },
+  "plan": {
+    "args": {
+      "Order": "ids ASC",
+      "GlobalMemory": 41464,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 5\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 5.26.34\n\n+----------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| Operator             | Id | Details                                                                                         | Estimated Rows | Rows | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by |\n+----------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +ProduceResults      |  0 | ids                                                                                             |            121 |  137 |       0 |              0 |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+            |\n| +Sort                |  1 | ids ASC                                                                                         |            121 |  137 |       0 |          41400 |                    0/0 | ids ASC    |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Projection          |  2 | [r IN relationships((a)-[r1]->(anon_0)-[r2]->(anon_1)-[r3]->(anon_2)) | r.id] AS ids            |            121 |  137 |     411 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Filter              |  3 | NOT r3 = r2 AND NOT r3 = r1 AND (cache[r3.ts] < $hi AND cache[r3.ts] >= $lo) AND anon_2:Account |            121 |  137 |     740 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Expand(All)         |  4 | (anon_1)-[r3:TRANSFER]->(anon_2)                                                                |            495 |  603 |    1201 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Filter              |  5 | NOT r2 = r1 AND (cache[r2.ts] < $hi AND cache[r2.ts] >= $lo) AND anon_1:Account                 |             25 |   30 |     158 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Expand(All)         |  6 | (anon_0)-[r2:TRANSFER]->(anon_1)                                                                |            100 |  128 |     244 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Filter              |  7 | (cache[r1.ts] < $hi AND cache[r1.ts] >= $lo) AND anon_0:Account                                 |              5 |    6 |      32 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +Expand(All)         |  8 | (a)-[r1:TRANSFER]->(anon_0)                                                                     |             20 |   26 |      49 |                |                    0/0 |            |\n| |                    +----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n| +NodeUniqueIndexSeek |  9 | UNIQUE a:Account(id) WHERE id = $start                                                          |              1 |    1 |       2 |                |                    0/0 |            |\n+----------------------+----+-------------------------------------------------------------------------------------------------+----------------+------+---------+----------------+------------------------+------------+\n\nTotal database accesses: 2837, total allocated memory: 41464\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "5",
+      "DbHits": 0,
+      "Details": "ids",
+      "planner-version": "5.26.34",
+      "runtime-version": "5.26.34",
+      "Id": 0,
+      "EstimatedRows": 121.28737500000001,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 137,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Order": "ids ASC",
+          "Details": "ids ASC",
+          "Memory": 41400,
+          "Id": 1,
+          "EstimatedRows": 121.28737500000001,
+          "PageCacheMisses": 0,
+          "DbHits": 0,
+          "Rows": 137,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Details": "[r IN relationships((a)-[r1]->(anon_0)-[r2]->(anon_1)-[r3]->(anon_2)) | r.id] AS ids",
+              "Id": 2,
+              "PageCacheMisses": 0,
+              "EstimatedRows": 121.28737500000001,
+              "DbHits": 411,
+              "Rows": 137,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "NOT r3 = r2 AND NOT r3 = r1 AND (cache[r3.ts] < $hi AND cache[r3.ts] >= $lo) AND anon_2:Account",
+                  "Id": 3,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 121.28737500000001,
+                  "DbHits": 740,
+                  "Rows": 137,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "children": [
+                  {
+                    "args": {
+                      "Details": "(anon_1)-[r3:TRANSFER]->(anon_2)",
+                      "Id": 4,
+                      "PageCacheMisses": 0,
+                      "EstimatedRows": 495.00000000000006,
+                      "DbHits": 1201,
+                      "Rows": 603,
+                      "PageCacheHits": 0
+                    },
+                    "pageCacheMisses": 0,
+                    "children": [
+                      {
+                        "args": {
+                          "Details": "NOT r2 = r1 AND (cache[r2.ts] < $hi AND cache[r2.ts] >= $lo) AND anon_1:Account",
+                          "Id": 5,
+                          "PageCacheMisses": 0,
+                          "EstimatedRows": 24.750000000000004,
+                          "DbHits": 158,
+                          "Rows": 30,
+                          "PageCacheHits": 0
+                        },
+                        "pageCacheMisses": 0,
+                        "children": [
+                          {
+                            "args": {
+                              "Details": "(anon_0)-[r2:TRANSFER]->(anon_1)",
+                              "Id": 6,
+                              "PageCacheMisses": 0,
+                              "EstimatedRows": 100.0,
+                              "DbHits": 244,
+                              "Rows": 128,
+                              "PageCacheHits": 0
+                            },
+                            "pageCacheMisses": 0,
+                            "children": [
+                              {
+                                "args": {
+                                  "Details": "(cache[r1.ts] < $hi AND cache[r1.ts] >= $lo) AND anon_0:Account",
+                                  "Id": 7,
+                                  "PageCacheMisses": 0,
+                                  "EstimatedRows": 5.0,
+                                  "DbHits": 32,
+                                  "Rows": 6,
+                                  "PageCacheHits": 0
+                                },
+                                "pageCacheMisses": 0,
+                                "children": [
+                                  {
+                                    "args": {
+                                      "Details": "(a)-[r1:TRANSFER]->(anon_0)",
+                                      "Id": 8,
+                                      "PageCacheMisses": 0,
+                                      "EstimatedRows": 20.0,
+                                      "DbHits": 49,
+                                      "Rows": 26,
+                                      "PageCacheHits": 0
+                                    },
+                                    "pageCacheMisses": 0,
+                                    "children": [
+                                      {
+                                        "args": {
+                                          "Details": "UNIQUE a:Account(id) WHERE id = $start",
+                                          "Id": 9,
+                                          "PageCacheMisses": 0,
+                                          "EstimatedRows": 1.0,
+                                          "DbHits": 2,
+                                          "Rows": 1,
+                                          "PageCacheHits": 0
+                                        },
+                                        "pageCacheMisses": 0,
+                                        "dbHits": 2,
+                                        "identifiers": [
+                                          "a"
+                                        ],
+                                        "operatorType": "NodeUniqueIndexSeek@neo4j",
+                                        "rows": 1,
+                                        "pageCacheHitRatio": 0.0,
+                                        "pageCacheHits": 0
+                                      }
+                                    ],
+                                    "dbHits": 49,
+                                    "identifiers": [
+                                      "a",
+                                      "r1",
+                                      "anon_0"
+                                    ],
+                                    "operatorType": "Expand(All)@neo4j",
+                                    "rows": 26,
+                                    "pageCacheHitRatio": 0.0,
+                                    "pageCacheHits": 0
+                                  }
+                                ],
+                                "dbHits": 32,
+                                "identifiers": [
+                                  "a",
+                                  "r1",
+                                  "anon_0"
+                                ],
+                                "operatorType": "Filter@neo4j",
+                                "rows": 6,
+                                "pageCacheHitRatio": 0.0,
+                                "pageCacheHits": 0
+                              }
+                            ],
+                            "dbHits": 244,
+                            "identifiers": [
+                              "a",
+                              "r1",
+                              "r2",
+                              "anon_0",
+                              "anon_1"
+                            ],
+                            "operatorType": "Expand(All)@neo4j",
+                            "rows": 128,
+                            "pageCacheHitRatio": 0.0,
+                            "pageCacheHits": 0
+                          }
+                        ],
+                        "dbHits": 158,
+                        "identifiers": [
+                          "a",
+                          "r1",
+                          "r2",
+                          "anon_0",
+                          "anon_1"
+                        ],
+                        "operatorType": "Filter@neo4j",
+                        "rows": 30,
+                        "pageCacheHitRatio": 0.0,
+                        "pageCacheHits": 0
+                      }
+                    ],
+                    "dbHits": 1201,
+                    "identifiers": [
+                      "anon_2",
+                      "a",
+                      "r1",
+                      "r2",
+                      "r3",
+                      "anon_0",
+                      "anon_1"
+                    ],
+                    "operatorType": "Expand(All)@neo4j",
+                    "rows": 603,
+                    "pageCacheHitRatio": 0.0,
+                    "pageCacheHits": 0
+                  }
+                ],
+                "dbHits": 740,
+                "identifiers": [
+                  "anon_2",
+                  "a",
+                  "r1",
+                  "r2",
+                  "r3",
+                  "anon_0",
+                  "anon_1"
+                ],
+                "operatorType": "Filter@neo4j",
+                "rows": 137,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 411,
+            "identifiers": [
+              "anon_2",
+              "a",
+              "r1",
+              "r2",
+              "ids",
+              "r3",
+              "anon_0",
+              "anon_1"
+            ],
+            "operatorType": "Projection@neo4j",
+            "rows": 137,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 0,
+        "identifiers": [
+          "anon_2",
+          "a",
+          "r1",
+          "r2",
+          "ids",
+          "r3",
+          "anon_0",
+          "anon_1"
+        ],
+        "operatorType": "Sort@neo4j",
+        "rows": 137,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "anon_2",
+      "a",
+      "r1",
+      "r2",
+      "ids",
+      "r3",
+      "anon_0",
+      "anon_1"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 137,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}

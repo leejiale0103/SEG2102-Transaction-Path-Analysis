@@ -1,0 +1,14 @@
+engine,test,outcome,error_code
+PostgreSQL,Valid credentials,Allowed,
+PostgreSQL,Reader SELECT,Allowed,
+PostgreSQL,Reader UPDATE,Denied,42501
+PostgreSQL,Reader DELETE,Denied,42501
+PostgreSQL,Invalid credentials,Denied,password authentication failed
+PostgreSQL,Admin UPDATE (control),Allowed,
+Neo4j,Assign reader role,Rejected,Neo.ClientError.Statement.UnsupportedAdministrationCommand
+Neo4j,Valid credentials,Allowed,
+Neo4j,Test user READ,Allowed,
+Neo4j,Test user UPDATE,Allowed,
+Neo4j,Test user DELETE,Allowed,
+Neo4j,Invalid credentials,Denied,Neo.ClientError.Security.Unauthorized
+Neo4j,Admin UPDATE (control),Allowed,
