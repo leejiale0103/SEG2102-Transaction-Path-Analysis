@@ -13,7 +13,7 @@ from benchmark import sql, cypher
 out = Path("results") / "execution_plans"
 out.mkdir(parents=True, exist_ok=True)
 df = pd.read_csv("results/runs.csv")
-# Choose a representative nonempty, broad-window, three-hop query.
+# Choose the largest-output (nonempty) three-hop, seven-day query at 100,000 transfers.
 cases = df[(df["size"] == 100000) & (df["depth"] == 3)
            & (df["window_minutes"] == 10080)]
 case = cases.sort_values(["rows", "seed_account"], ascending=[False, True]).iloc[0]

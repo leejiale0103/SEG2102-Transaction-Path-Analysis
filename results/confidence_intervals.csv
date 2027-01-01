@@ -1,0 +1,12 @@
+quantity,estimate,ci95_low,ci95_high
+"mean latency, PG early (ms)",0.455134,0.428842,0.48301
+"mean latency, PG late (ms)",4.56662,3.27534,5.81078
+"mean latency, Neo4j early (ms)",1.80654,1.61562,2.00997
+"mean latency, Neo4j late (ms)",2.75823,2.31816,3.19212
+"reduction by early filtering, PostgreSQL (%)",90.0335,86.1477,92.0734
+"Wilcoxon signed-rank p (late > early), PostgreSQL, 15 paired origin clusters",3.05176e-05,,
+"origin clusters where early < late, PostgreSQL (of 15)",15,,
+"reduction by early filtering, Neo4j (%)",34.5035,28.3257,39.1667
+"Wilcoxon signed-rank p (late > early), Neo4j, 15 paired origin clusters",3.05176e-05,,
+"origin clusters where early < late, Neo4j (of 15)",15,,
+Neo4j early / PostgreSQL early mean-latency ratio,3.96925,3.69287,4.25421

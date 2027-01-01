@@ -1,0 +1,4 @@
+transactions_10000.csv equals regenerated seed-2102 dataset: True
+transactions_50000.csv equals regenerated seed-2102 dataset: True
+transactions_100000.csv equals regenerated seed-2102 dataset: True
+largest-output 100k/3-hop/7-day case: origin 0, recorded rows 137, oracle rows 137
